@@ -1,0 +1,121 @@
+% ==========================================================
+% LAPORAN PROYEK AKHIR PEMROGRAMAN DASAR (KELOMPOK)
+% Berbasis Template Laporan Praktikum LaTeX
+% Program Studi Sarjana Terapan Teknologi Rekayasa Elektro
+% Departemen Teknik Elektro dan Informatika - Sekolah Vokasi UGM
+% ==========================================================
+
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{bookmark}
+\usepackage{silence}
+\WarningFilter{latex}{Label(s) may have changed}
+
+\input{chapters/preambles}
+\input{chapters/identitas}
+
+\title{
+    \large \textbf{LAPORAN PRAKTIKUM \namamatakuliah} \\
+    \textbf{\unitpraktikum : \judulpraktikum} \linebreak
+}
+\author{}
+\date{}
+\onehalfspacing
+
+\begin{document}
+
+% ==============================================================================
+% HALAMAN COVER / SAMPUL
+% ==============================================================================
+\clearpage
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+    \includegraphics[width=4.8cm,height=4.8cm]{logo_ugm.png}
+\end{center}
+
+\vspace{0.8 cm}
+
+\begin{center}
+    \begin{tabular}{lcl}
+        Kelas / Kelompok  & : & \kelaspraktikan \\
+        Tanggal Pengumpulan & : & \tanggalpraktikum \\
+        Dosen Pengampu    & : & \dosenpengampu \\
+        Asisten Praktikum & : & \asistenpraktikum
+    \end{tabular}
+
+    \vspace{2.0 cm}
+
+    \normalsize{\textbf{PROGRAM STUDI SARJANA TERAPAN }} \\
+    \textbf{TEKNOLOGI REKAYASA ELEKTRO} \\
+    \textbf{DEPARTEMEN TEKNIK ELEKTRO DAN INFORMATIKA} \\
+    \textbf{SEKOLAH VOKASI UNIVERSITAS GADJAH MADA} \\
+    \textbf{YOGYAKARTA} \\
+    \textbf{\tahunpraktikum}
+\end{center}
+
+\pagebreak
+
+% ==============================================================================
+% IDENTITAS KELOMPOK, DAFTAR ISI, GAMBAR, DAN TABEL
+% ==============================================================================
+\pagenumbering{roman}
+
+\begin{center}
+    \Large\textbf{IDENTITAS KELOMPOK}
+\end{center}
+\addcontentsline{toc}{section}{Identitas Kelompok}
+
+\vspace{0.5cm}
+\begin{center}
+    \begin{tabular}{@{}l@{\hspace{4pt}}l@{\hspace{4pt}}p{9cm}@{}}
+        Kelas / Kelompok & : & \kelaspraktikan \\
+        Mata Kuliah      & : & \namamatakuliah \\
+        Judul Proyek     & : & \judulpraktikum
+    \end{tabular}
+\end{center}
+\vspace{0.3cm}
+
+\noindent
+\begin{tabularx}{\linewidth}{c >{\raggedright\arraybackslash}p{3.2cm} l >{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{No.} & \textbf{Nama Lengkap} & \textbf{NIM} & \textbf{Pembagian Tugas} \\
+    \midrule
+    \daftaranggota
+    \bottomrule
+\end{tabularx}
+\pagebreak
+
+\tableofcontents
+\pagebreak
+\listoffigures
+\pagebreak
+\listoftables
+\pagebreak
+
+% ==============================================================================
+% ISI LAPORAN (DIPISAH PER BAB)
+% ==============================================================================
+\pagenumbering{arabic}
+\input{chapters/bab1} % Bab I: Pendahuluan
+\input{chapters/bab2} % Bab II: Dasar Teori
+\input{chapters/bab3} % Bab III: Alat dan Bahan
+\input{chapters/bab4} % Bab IV: Langkah Kerja
+\input{chapters/bab5} % Bab V: Hasil dan Pembahasan
+\input{chapters/bab6} % Bab VI: Kesimpulan
+
+% ==============================================================================
+% DAFTAR PUSTAKA (IEEE)
+% ==============================================================================
+\nocite{*}
+\bibliographystyle{bibliography/IEEEtran}
+\bibliography{bibliography/references}
+
+% ==============================================================================
+% LAMPIRAN
+% ==============================================================================
+\input{chapters/lampiran}
+
+\end{document}

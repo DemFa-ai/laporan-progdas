@@ -1,0 +1,16 @@
+% ==============================================================================
+% BAB VI: KESIMPULAN
+% ==============================================================================
+\section{Kesimpulan}
+
+\subsection{Simpulan}
+Berdasarkan hasil pengembangan dan pengujian, disimpulkan bahwa:
+\begin{enumerate}
+    \item Antarmuka grafis SIPANDA dapat dirancang dengan kanvas diagram satu garis interaktif dan rel alat sehingga pengguna dapat menyusun jaringan dari komponen bus, \textit{grid}, \textit{line}, beban, PV, dan trafo tanpa menulis kode.
+    \item Jaringan yang dibuat secara visual dapat diubah menjadi model Pandapower melalui \kode{engine.bangun_net()} yang memanfaatkan fungsi \kode{create_*}, kemudian dijalankan dengan \kode{pp.runpp(net)} setelah melalui validasi masukan.
+    \item Hasil simulasi dapat ditampilkan pada kanvas dan panel analisis (Ringkasan, Tegangan, \textit{Loading}, Komponen) beserta temuan dan saran. Pada pengujian, Jaringan A dinilai perlu perhatian karena tegangan Bus 3 sebesar 0,9279~pu di bawah batas dan Line 1 terbebani 90\%, sedangkan Jaringan B dinilai aman dengan tegangan minimum 0,983~pu dan pembebanan maksimum 30,7\%.
+    \item Data jaringan dapat dikelola dengan kelas \kode{Proyek}, fitur \textit{Undo/Redo} hingga 100 langkah, penyimpanan berkas JSON, serta ekspor laporan HTML dan teks.
+\end{enumerate}
+
+\subsection{Saran dan Pengembangan Lebih Lanjut}
+Aplikasi masih berada pada tahap awal pengembangan dan memiliki visi menjadi perangkat lunak gratis dan \textit{open source} yang dapat digunakan siapa saja. Pengembangan selanjutnya disarankan mencakup penambahan jenis komponen dan analisis di luar aliran daya, perluasan pengujian pada lebih banyak jaringan, serta perbandingan hasil dengan skrip Pandapower murni sebagai validasi tambahan.

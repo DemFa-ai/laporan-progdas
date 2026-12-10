@@ -1,0 +1,186 @@
+% ==============================================================================
+% BAB V: HASIL DAN PEMBAHASAN
+% ==============================================================================
+\section{Hasil dan Pembahasan}
+
+\subsection{Tampilan dan Fungsi Aplikasi}
+Tampilan awal SIPANDA ditunjukkan pada Gambar \ref{fig:gui}. Saat kanvas masih kosong, aplikasi menawarkan tiga jaringan contoh serta petunjuk tiga langkah: memasang \textit{Grid}, Bus, Beban, atau PV dari rel alat; menyambung komponen dengan \textit{Line}; dan menekan \textit{Run} (F5) agar hasil muncul pada panel analisis.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_gui.png}
+    \caption{Tampilan awal aplikasi SIPANDA}
+    \label{fig:gui}
+\end{figure}
+
+Bagian-bagian aplikasi ditunjukkan pada Gambar \ref{fig:bagian} dan fungsinya dirangkum sebagai berikut.
+\begin{enumerate}
+    \item \textbf{Bilah atas}: nama aplikasi dan proyek, menu \textit{Contoh}, proyek baru, buka, \textit{Undo}, \textit{Redo}, \textit{Simpan}, \textit{Ekspor}, pengalih tema gelap/terang, tombol \textit{Analisis} (F4), dan tombol \textit{Run} (F5).
+    \item \textbf{Rel alat}: alat Pilih, Bus, \textit{Grid}, \textit{Line}, Beban, PV, Trafo, dan Hapus.
+    \item \textbf{Kanvas}: diagram satu garis interaktif dengan legenda status (Aman, \textit{loading} di atas 80\%, di luar batas), titik bergerak sebagai penanda arah daya, serta kendali \textit{zoom}.
+    \item \textbf{Panel analisis}: empat tab, yaitu Ringkasan, Tegangan, \textit{Loading}, dan Komponen.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_bagian.png}
+    \caption{Bagian-bagian aplikasi SIPANDA}
+    \label{fig:bagian}
+\end{figure}
+
+\subsection{Hasil Pengujian}
+Hasil Jaringan A ditampilkan pada Gambar \ref{fig:hasil3bus}, yang memuat diagram dengan keterangan tegangan dan pembebanan, serta panel Ringkasan, Tegangan, dan \textit{Loading}. Hasil Jaringan B ditampilkan pada Gambar \ref{fig:radial}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fig_hasil3bus.png}
+    \caption{Tampilan hasil simulasi Jaringan A (3 bus)}
+    \label{fig:hasil3bus}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{fig_radial.png}
+    \caption{Diagram satu garis Jaringan B (radial dengan trafo)}
+    \label{fig:radial}
+\end{figure}
+
+\subsubsection{Hasil \texttt{res\_bus}: Profil Tegangan}
+Tegangan bus kedua jaringan disajikan pada Tabel \ref{tab:busA} dan Tabel \ref{tab:busB}.
+
+\begin{table}[H]
+    \centering
+    \caption{Tegangan Bus Jaringan A}
+    \label{tab:busA}
+    \begin{tabular}{l c c c l}
+        \toprule
+        \textbf{Bus} & \textbf{$V$ (pu)} & \textbf{$V$ (kV)} & \textbf{Sudut ($^\circ$)} & \textbf{Status} \\
+        \midrule
+        Bus 1 & 1,0000 & 20,000 & 0,00 & Aman \\
+        Bus 2 & 0,9518 & 19,036 & $-0$,51 & Aman \\
+        Bus 3 & 0,9279 & 18,558 & $-0$,72 & Terlalu rendah \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Tegangan Bus Jaringan B}
+    \label{tab:busB}
+    \begin{tabular}{l c c c}
+        \toprule
+        \textbf{Bus} & \textbf{$V_n$ (kV)} & \textbf{$V$ (pu)} & \textbf{Sudut ($^\circ$)} \\
+        \midrule
+        Bus 110 kV & 110 & 1,0000 & 0,00 \\
+        Bus 1 & 20 & 0,9885 & $-1$,52 \\
+        Bus 2 & 20 & 0,9830 & $-1$,61 \\
+        Bus 3 & 20 & 0,9853 & $-1$,53 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Hasil \texttt{res\_line}: Pembebanan Saluran}
+\begin{table}[H]
+    \centering
+    \caption{Aliran Daya dan Pembebanan Saluran Jaringan A}
+    \label{tab:lineA}
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{Elemen} & \textbf{$P$ (MW)} & \textbf{$Q$ (MVAr)} & \textbf{Rugi (kW)} & \textbf{\textit{Loading}} \\
+        \midrule
+        Line 1 & 5,2866 & 1,9547 & 238,376 & 90\% \\
+        Line 2 & 2,0484 & 0,8216 & 48,447 & 37\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Hasil \texttt{res\_trafo}: Pembebanan Transformator}
+Pada Jaringan B, trafo 110/20~kV memikul 5,531~MW dan 2,280~MVAr dengan rugi 5,9~kW dan pembebanan 23,9\%. Aliran daya seluruh cabang Jaringan B disajikan pada Tabel \ref{tab:cabangB}.
+
+\begin{table}[H]
+    \centering
+    \caption{Aliran Daya Cabang Jaringan B}
+    \label{tab:cabangB}
+    \begin{tabular}{l c c c c}
+        \toprule
+        \textbf{Elemen} & \textbf{$P$ (MW)} & \textbf{$Q$ (MVAr)} & \textbf{Rugi (kW)} & \textbf{\textit{Loading}} \\
+        \midrule
+        Line 1 (Bus 1--2) & 4,020 & 1,210 & 20,3 & 30,7\% \\
+        Line 2 (Bus 1--3) & 1,505 & 0,898 & 4,7 & 12,8\% \\
+        Trafo 110/20 & 5,531 & 2,280 & 5,9 & 23,9\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Neraca Daya dan Rugi Total}
+Ringkasan besaran sistem kedua jaringan ditunjukkan pada Tabel \ref{tab:ringkasan}.
+
+\begin{table}[H]
+    \centering
+    \caption{Ringkasan Hasil Simulasi}
+    \label{tab:ringkasan}
+    \begin{tabular}{l c c}
+        \toprule
+        \textbf{Besaran} & \textbf{Jaringan A} & \textbf{Jaringan B} \\
+        \midrule
+        Tegangan minimum (pu) & 0,928 & 0,983 \\
+        \textit{Loading} maksimum & 90\% & 30,7\% \\
+        Rugi daya total (kW) & 286,8 (5,0\%) & 30,9 (0,44\%) \\
+        Daya dari \textit{grid} (MW) & 5,29 & 5,53 \\
+        Total beban (MW) & 5,50 & 7,0 \\
+        Pembangkitan PV (MW) & 0,50 & 1,5 \\
+        Status & Perlu perhatian & Semua dalam batas aman \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Validasi terhadap Hasil Pandapower Langsung}
+Aplikasi memanggil \kode{pp.runpp(net)} secara langsung sehingga angka yang ditampilkan berasal dari tabel hasil Pandapower tanpa perhitungan ulang. Validasi dilakukan dalam dua cara.
+
+\textbf{Konsistensi internal.} Pada Jaringan A, jumlah rugi kedua saluran (238,376 + 48,447 = 286,823~kW) sesuai dengan rugi total 286,8~kW, dan selisih antara daya \textit{grid} ditambah PV (5,29 + 0,50 = 5,79~MW) dengan beban (5,50~MW) sebesar 0,29~MW sesuai dengan rugi tersebut. Pada Jaringan B, jumlah rugi cabang (20,3 + 4,7 + 5,9 = 30,9~kW) sesuai dengan rugi total, dan daya \textit{grid} ditambah PV (5,53 + 1,5 = 7,03~MW) sesuai dengan beban 7,0~MW ditambah rugi.
+
+\textbf{Perhitungan independen.} Kedua jaringan dihitung ulang dengan program Newton-Raphson terpisah yang ditulis dengan NumPy (Lampiran C) dan tidak memakai Pandapower. Saluran dimodelkan dengan rangkaian $\pi$ (R, X, dan kapasitansi $C$ pada 50~Hz), trafo dengan impedansi dari $v_k$ dan $v_{kr}$ tanpa rugi besi dan arus tanpa beban (sesuai \kode{pfe_kw=0} dan \kode{i0_percent=0} pada kode), PV sebagai injeksi daya tetap, dan basis daya 1~MVA. Hasilnya dibandingkan dengan angka yang ditampilkan aplikasi pada Tabel \ref{tab:validasi}.
+
+\begin{table}[H]
+    \centering
+    \caption{Perbandingan Hasil Aplikasi dengan Perhitungan Newton-Raphson Independen}
+    \label{tab:validasi}
+    \begin{tabular}{l l c c}
+        \toprule
+        \textbf{Jaringan} & \textbf{Besaran} & \textbf{Aplikasi} & \textbf{Independen} \\
+        \midrule
+        A & $V$ Bus 2 (pu) & 0,9518 & 0,9518 \\
+        A & $V$ Bus 3 (pu) & 0,9279 & 0,9279 \\
+        A & Rugi Line 1 (kW) & 238,376 & 238,376 \\
+        A & Rugi Line 2 (kW) & 48,447 & 48,447 \\
+        A & $P$ Line 1 (MW) & 5,2866 & 5,2868 \\
+        A & \textit{Loading} Line 1 (\%) & 90 & 90,4 \\
+        B & $V$ Bus 1 (pu) & 0,9885 & 0,9885 \\
+        B & $V$ Bus 2 (pu) & 0,9830 & 0,9830 \\
+        B & $V$ Bus 3 (pu) & 0,9853 & 0,9853 \\
+        B & Rugi total (kW) & 30,9 & 30,89 \\
+        B & $P$ trafo (MW) & 5,531 & 5,5309 \\
+        B & \textit{Loading} trafo (\%) & 23,9 & 23,9 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Seluruh tegangan, sudut fasa, dan rugi daya sama hingga digit yang ditampilkan. Selisih terbesar hanya 0,0002~MW pada $P$ Line 1 Jaringan A, yang berada pada tingkat pembulatan atau pembacaan angka dari tangkapan layar. Dengan demikian, model yang dibangun \kode{bangun_net()} dan hasil yang disajikan aplikasi konsisten dengan perhitungan aliran daya yang berdiri sendiri.
+% TODO: jika pandapower tersedia, jalankan juga skrip pandapower murni untuk kedua jaringan sebagai pembanding langsung.
+
+\subsection{Pembahasan}
+\textbf{Jaringan A.} Tegangan Bus 3 sebesar 0,9279~pu berada di bawah batas bawah 0,95~pu sehingga dinilai terlalu rendah, sedangkan Bus 2 sebesar 0,9518~pu masih dalam batas. Penurunan tegangan makin besar ke arah ujung jaringan karena arus beban mengalir melalui impedansi saluran. Line 1 dibebani 90\%, melampaui batas waspada 80\% tetapi belum mencapai batas kritis 100\%, karena saluran ini memikul seluruh beban hilir sebesar 5,29~MW dengan rugi 238,376~kW atau sekitar 83\% dari rugi total. Rugi total 286,8~kW (sekitar 5,0\% daya dibangkitkan) berada pada ambang rugi daya. Kontribusi PV sebesar 0,50~MW hanya sekitar 9\% dari total pembangkitan sehingga belum cukup memperbaiki profil tegangan. Aplikasi menyarankan kompensasi daya reaktif atau pengaturan \textit{tap} trafo, dan status keseluruhan jaringan adalah ``Perlu perhatian''.
+
+\textbf{Jaringan B.} Tegangan seluruh bus berada pada rentang 0,9830--1,0000~pu, atau di dalam batas 0,95--1,05~pu. Pembebanan tertinggi hanya 30,7\% pada Line 1 dan trafo 25~MVA terbebani 23,9\%, jauh di bawah batas waspada 80\%. Rugi daya total 30,9~kW atau 0,44\% dari pembangkitan, sehingga jaringan dinilai ``Semua dalam batas aman''.
+
+Perbandingan kedua jaringan menunjukkan bahwa SIPANDA mampu membedakan kondisi operasi yang bermasalah dan yang aman, serta mengubah angka hasil Pandapower menjadi temuan dan saran yang mudah dipahami pengguna.
+
+\subsection{Kendala dan Keterbatasan}
+Keterbatasan aplikasi pada tahap pengembangan saat ini adalah sebagai berikut.
+\begin{enumerate}
+    \item Aplikasi masih berada pada tahap awal pengembangan.
+    \item Jenis komponen terbatas pada bus, \textit{grid}, \textit{line}, beban, PV, dan trafo, dengan analisis terbatas pada aliran daya.
+    \item Aturan sambungan membatasi jumlah hubungan tiap komponen sehingga topologi tertentu tidak dapat dimodelkan.
+    \item Simulasi memerlukan paket Pandapower terpasang, dan kasus yang tidak konvergen hanya dilaporkan sebagai pesan galat beserta penyebabnya.
+\end{enumerate}
+% TODO: tambahkan kendala teknis yang dialami selama pengembangan.

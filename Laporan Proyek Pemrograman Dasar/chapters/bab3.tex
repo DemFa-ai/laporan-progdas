@@ -1,0 +1,47 @@
+% ==============================================================================
+% BAB III: ALAT DAN BAHAN
+% ==============================================================================
+\section{Alat dan Bahan}
+
+\subsection{Perangkat Keras dan Perangkat Lunak}
+Perangkat keras dan perangkat lunak yang digunakan dalam proyek ini tercantum pada Tabel \ref{tab:lingkungan}. Paket yang dibutuhkan aplikasi hanya PySide6 dan Pandapower, sebagaimana tercantum pada berkas \kode{requirements.txt} tanpa pembatasan versi.
+
+\begin{table}[H]
+    \centering
+    \caption{Daftar Alat dan Lingkungan Pemrograman}
+    \label{tab:lingkungan}
+    \begin{tabularx}{\linewidth}{c l >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{No.} & \textbf{Nama Alat / Perangkat Lunak} & \textbf{Spesifikasi / Peran} \\
+        \midrule
+        1 & \textit{Laptop} & [Spesifikasi perangkat keras]; sistem operasi Windows (aplikasi memakai \kode{ctypes.windll} untuk ikon \textit{taskbar} serta font Bahnschrift/Segoe UI) \\
+        2 & Python 3 & Bahasa utama: seluruh logika program, struktur data proyek (\textit{dict}/\textit{list}), dan berkas simpan JSON; [versi Python] \\
+        3 & PySide6 (Qt) & Antarmuka grafis: \kode{QApplication}, \kode{QMainWindow}, kanvas \kode{QGraphicsView}, \kode{QFileDialog}, \kode{QMessageBox}, \kode{QSettings}; [versi PySide6] \\
+        4 & Pandapower & \textit{Engine} aliran daya: \kode{create_bus}, \kode{create_line_from_parameters}, \kode{create_ext_grid}, \kode{create_load}, \kode{create_sgen}, \kode{create_transformer_from_parameters}, \kode{runpp}; [versi Pandapower] \\
+        5 & \textit{pandas} & Pembacaan dan peringkasan tabel hasil (\kode{net.res_bus}, \kode{res_line}, \kode{res_trafo}); terpasang sebagai dependensi Pandapower \\
+        6 & Pustaka standar Python & \kode{json}, \kode{copy}, \kode{math}, \kode{re}, \kode{datetime}, \kode{dataclasses}, \kode{html}, \kode{decimal}, \kode{ctypes} \\
+        7 & \textit{IDE} / \textit{Code Editor} & Visual Studio Code (berkas konfigurasi \kode{.vscode/launch.json} pada proyek) \\
+        8 & Git dan GitHub & Pengelolaan kode dan repositori proyek \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Data Jaringan Uji}
+Pengujian menggunakan tiga jaringan contoh yang tersedia pada menu \textit{Contoh} aplikasi (berkas \kode{contoh.py}), yaitu jaringan 3 bus sederhana (\kode{isi_3bus}), radial dengan trafo (\kode{isi_radial}), dan \textit{ring} 3 bus (\kode{isi_ring}). Dua jaringan dipakai pada pembahasan hasil, dengan parameter pada Tabel \ref{tab:jaringanuji}.
+
+\begin{table}[H]
+    \centering
+    \caption{Jaringan Uji yang Digunakan}
+    \label{tab:jaringanuji}
+    \begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Aspek} & \textbf{Jaringan A (3 bus)} & \textbf{Jaringan B (radial dengan trafo)} \\
+        \midrule
+        Komponen & 3 bus 20~kV, 2 \textit{line}, 2 beban, 1 PV, 1 \textit{grid} (1,0~pu) & bus 110~kV dan 3 bus 20~kV, trafo, 2 \textit{line}, 2 beban, 1 PV, 1 \textit{grid} (1,0~pu) \\
+        Trafo & --- & 25~MVA, 110/20~kV, $v_k$ = 12\%, $v_{kr}$ = 0,41\% \\
+        \textit{Line} & Bus 1--2: 5~km; Bus 2--3: 6~km; $R$ = 0,6~$\Omega$/km, $X$ = 0,35~$\Omega$/km, $C$ = 10~nF/km, $I_{maks}$ = 0,18~kA & Bus 1--2: 3~km; Bus 1--3: 4~km; $R$ = 0,15~$\Omega$/km, $X$ = 0,10~$\Omega$/km, $C$ = 10~nF/km, $I_{maks}$ = 0,4~kA \\
+        Beban & Load 1 (Bus 2): 3~MW, 1~MVAr; Load 2 (Bus 3): 2,5~MW, 0,8~MVAr & Load 1 (Bus 2): 4~MW, 1,2~MVAr; Load 2 (Bus 3): 3~MW, 0,9~MVAr \\
+        PV (Bus 3) & 0,5~MW, 0~MVAr & 1,5~MW, 0~MVAr \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

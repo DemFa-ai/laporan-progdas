@@ -1,0 +1,23 @@
+% ==============================================================================
+% LAMPIRAN
+% ==============================================================================
+\clearpage
+\section*{Lampiran}
+\addcontentsline{toc}{section}{Lampiran}
+
+\subsection*{Lampiran A. Kode Program Inti}
+Berikut kode program inti SIPANDA (komentar penjelas dihapus agar ringkas). Kode selengkapnya, termasuk modul antarmuka dan pengujian, tersedia pada repositori (Lampiran B).
+
+\lstinputlisting[language=Python,caption={\texttt{engine.py}: validasi dan \textit{power flow} Pandapower},label=kode:engine]{assets/code/engine.py}
+
+\lstinputlisting[language=Python,caption={\texttt{model.py}: model data jaringan},label=kode:model]{assets/code/model.py}
+
+\lstinputlisting[language=Python,caption={\texttt{riwayat.py}: \textit{Undo/Redo}},label=kode:riwayat]{assets/code/riwayat.py}
+
+\lstinputlisting[language=Python,caption={\texttt{contoh.py}: jaringan contoh},label=kode:contoh]{assets/code/contoh.py}
+
+\subsection*{Lampiran B. Tautan Repositori}
+Repositori proyek: \url{https://github.com/DemFa-ai/sipanda}. Berkas yang tidak dilampirkan di sini meliputi \kode{main.py}, \kode{app/tema.py}, \kode{app/inti/analisis.py}, \kode{app/inti/tataletak.py}, modul antarmuka \kode{app/antarmuka/}, dan pengujian \kode{tests/}. Untuk menjalankan: \kode{pip install -r requirements.txt}, kemudian \kode{python main.py}; pengujian dijalankan dengan \kode{python -m tests}.
+
+\subsection*{Lampiran C. Program Validasi Newton-Raphson Independen}
+\lstinputlisting[language=Python,caption={Program validasi aliran daya tanpa Pandapower},label=kode:validasi]{assets/code/validasi_nr.py}

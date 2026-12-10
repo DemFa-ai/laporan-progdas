@@ -1,0 +1,52 @@
+% ==============================================================================
+% BAB I: PENDAHULUAN
+% ==============================================================================
+\section{Pendahuluan}
+
+\subsection{Latar Belakang}
+Analisis aliran daya (\textit{power flow}) merupakan salah satu analisis dasar pada sistem tenaga listrik untuk mengetahui kondisi tegangan, pembebanan saluran, dan rugi daya pada suatu jaringan. Pandapower merupakan \textit{library} Python yang digunakan untuk pemodelan dan simulasi sistem tenaga listrik \cite{thurner2018pandapower}. Namun, penggunaannya membutuhkan pemahaman kode untuk membuat jaringan, menjalankan simulasi, dan membaca hasilnya sehingga cukup sulit bagi pemula.
+
+Untuk mengatasi kendala tersebut, dikembangkan aplikasi SIPANDA (\textit{Pandapower Visualization}). Pengguna cukup menggambar jaringan listrik melalui aplikasi, kemudian simulasi dijalankan secara otomatis dan hasilnya ditampilkan dalam bentuk visual serta penjelasan yang lebih mudah dipahami.
+
+Urgensi topik ini dapat dirangkum dalam tiga hal berikut.
+\begin{enumerate}
+    \item \textbf{Mempermudah proses belajar.} Mahasiswa dapat berfokus memahami cara kerja jaringan listrik dan hasil simulasinya, bukan pada kebingungan terhadap sintaks Python.
+    \item \textbf{Memvisualisasikan konsep teori.} Konsep seperti aliran daya, tegangan bus, dan rugi-rugi daya menjadi lebih mudah dipahami karena pengguna dapat melihat langsung bentuk jaringan dan hasilnya.
+    \item \textbf{Memperluas akses simulasi.} Simulasi Pandapower menjadi lebih mudah digunakan oleh pengguna yang belum memiliki pengalaman pemrograman.
+\end{enumerate}
+
+\subsection{Rumusan Masalah}
+Berdasarkan latar belakang tersebut, rumusan masalah dalam proyek ini adalah sebagai berikut.
+\begin{enumerate}
+    \item Bagaimana merancang antarmuka grafis yang memudahkan pengguna membuat jaringan listrik dengan menyusun komponen seperti bus, \textit{grid}, \textit{line}, beban, PV, dan trafo?
+    \item Bagaimana mengubah jaringan listrik yang dibuat secara visual menjadi model Pandapower yang dapat digunakan untuk menjalankan simulasi?
+    \item Bagaimana menampilkan dan menjelaskan hasil simulasi \textit{power flow} agar lebih mudah dipahami oleh pengguna?
+    \item Bagaimana mengelola data jaringan agar perubahan, pembatalan, penyimpanan, dan ekspor dapat berjalan dengan baik?
+\end{enumerate}
+
+\subsection{Tujuan}
+Tujuan proyek ini disusun selaras dengan rumusan masalah, yaitu sebagai berikut.
+\begin{enumerate}
+    \item Merancang antarmuka grafis untuk menyusun jaringan listrik dari komponen bus, \textit{grid}, \textit{line}, beban, PV, dan trafo.
+    \item Membangun jembatan yang mengubah jaringan visual menjadi model Pandapower dan menjalankan simulasi \textit{power flow}.
+    \item Menampilkan hasil simulasi dalam bentuk visual dan penjelasan yang mudah dipahami pengguna.
+    \item Mengelola data jaringan, termasuk fitur \textit{Undo/Redo}, penyimpanan, dan ekspor laporan.
+\end{enumerate}
+
+\subsection{Batasan Masalah}
+Batasan masalah dalam proyek ini adalah sebagai berikut.
+\begin{enumerate}
+    \item Aplikasi dikembangkan dengan bahasa Python 3, antarmuka PySide6 (Qt), dan mesin hitung Pandapower.
+    \item Komponen jaringan yang tersedia adalah bus, \textit{grid}, \textit{line}, beban, PV, dan trafo.
+    \item Analisis yang dilakukan terbatas pada aliran daya yang diselesaikan dengan fungsi \kode{pp.runpp}.
+    \item Penilaian hasil menggunakan ambang tegangan 0,95--1,05~pu serta ambang pembebanan 80\% (waspada) dan 100\% (kritis).
+    \item Laporan hasil dapat diekspor dalam format HTML dan teks.
+\end{enumerate}
+
+\subsection{Manfaat}
+Manfaat yang diharapkan dari proyek ini adalah sebagai berikut.
+\begin{enumerate}
+    \item Bagi mahasiswa dan pemula, aplikasi menjadi sarana belajar simulasi sistem tenaga listrik tanpa harus memahami pemrograman terlebih dahulu.
+    \item Bagi pembelajaran, aplikasi menjembatani teori dan simulasi melalui visualisasi jaringan dan penyajian hasil yang lebih sederhana.
+    \item Bagi pengembangan lanjutan, aplikasi diarahkan menjadi perangkat lunak gratis dan \textit{open source} yang dapat digunakan siapa saja untuk belajar dan bereksplorasi.
+\end{enumerate}

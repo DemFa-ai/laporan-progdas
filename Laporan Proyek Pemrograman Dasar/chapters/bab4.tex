@@ -1,0 +1,149 @@
+% ==============================================================================
+% BAB IV: LANGKAH KERJA
+% ==============================================================================
+\section{Langkah Kerja}
+
+\subsection{Tahapan Pengembangan}
+Pengembangan SIPANDA disusun dalam lima lapisan arsitektur seperti ditunjukkan pada Tabel \ref{tab:arsitektur}. Lapisan inti ditulis dengan Python murni tanpa ketergantungan pada GUI sehingga dapat diuji terpisah, sedangkan konfigurasi bersama (palet warna, format angka Indonesia dengan koma desimal, serta ambang teknis) dipusatkan pada berkas \kode{tema.py}. Pekerjaan dibagi antaranggota sesuai lapisan tersebut, dengan rincian tugas pada halaman Identitas Kelompok.
+% TODO: tambahkan urutan kronologis kerja tim (pertemuan 11-14) bila diperlukan.
+
+\begin{table}[H]
+    \centering
+    \caption{Arsitektur Lima Lapisan SIPANDA}
+    \label{tab:arsitektur}
+    \begin{tabularx}{\linewidth}{l l >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Lapisan} & \textbf{Komponen} & \textbf{Berkas / Keterangan} \\
+        \midrule
+        Pengguna & Mahasiswa dan praktikum & menggambar jaringan, membaca hasil \\
+        Antarmuka & PySide6 / Qt & \kode{window.py}, \kode{canvas.py}, \kode{panels.py}, \kode{komponen.py}, \kode{dialog.py}, \kode{ikon.py} \\
+        Inti (tanpa GUI) & Python murni & \kode{model.py}, \kode{engine.py}, \kode{analisis.py}, \kode{riwayat.py}, \kode{tataletak.py}, \kode{contoh.py} \\
+        \textit{Engine} & Pandapower dan pandas & \kode{pp.runpp(net)}: penyelesai aliran daya Newton-Raphson \\
+        Fondasi & Python 3 & \textit{runtime}, struktur data, berkas JSON \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Diagram Alir (\textit{Flowchart})}
+Alur kerja program digambarkan dalam lima diagram alir. Pada seluruh diagram, simbol berwarna hijau tua menyatakan awal/akhir, kotak hijau muda menyatakan proses, belah ketupat kuning menyatakan keputusan, dan kotak merah menyatakan galat.
+
+\textbf{Alur utama aplikasi} (Gambar \ref{fig:fc1}). Aplikasi dijalankan melalui \kode{main.py} yang menyiapkan \kode{QApplication}, \kode{QSettings}, tema, dan ikon jendela. Selanjutnya \kode{JendelaUtama()} dibuat beserta objek \kode{Proyek}, \kode{Riwayat}, kanvas, panel, tombol, dan pintasan, lalu sinyal dihubungkan oleh \kode{\_sambungkan()} dan \textit{event loop} Qt menunggu aksi pengguna. Apabila tombol \textit{Run} (F5) ditekan, \kode{\_run()} memanggil \kode{engine.jalankan()}; jika hasil tidak berhasil, panel menampilkan galat, sedangkan jika berhasil \kode{analisis.analisis()} menyusun objek laporan dan kanvas serta panel diisi dengan hasil. Saat jendela ditutup, \kode{\_boleh\_lanjut()} menanyakan Simpan/Buang/Batal bila terdapat perubahan.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fc1.png}
+    \caption{Diagram alir utama aplikasi}
+    \label{fig:fc1}
+\end{figure}
+
+\textbf{Isi \kode{engine.jalankan()}} (Gambar \ref{fig:fc2}). Fungsi diawali validasi proyek dengan aturan berikut.
+\begin{enumerate}
+    \item Minimal terdapat 1 bus dan 1 \textit{grid}; $V_n$ bus dan $V_m$ \textit{grid} bernilai lebih dari nol.
+    \item \textit{Grid}, beban, dan PV terhubung tepat pada satu bus.
+    \item Trafo menghubungkan dua bus berbeda tegangan dengan $S_n > 0$ dan $v_k > v_{kr} \geq 0$.
+    \item \textit{Line} memiliki panjang dan $I_{maks}$ lebih dari nol, $R, X \geq 0$, serta kedua bus bertegangan sama.
+    \item Semua bus terjangkau dari \textit{grid}.
+\end{enumerate}
+Jika daftar galat tidak kosong, fungsi mengembalikan \kode{(False, galat)}. Jika paket Pandapower belum terpasang, fungsi mengembalikan pesan yang sesuai. Selanjutnya \kode{bangun\_net()} membaca \kode{proyek.nodes} dan \kode{links} untuk membentuk \kode{net}, \kode{pp.runpp(net)} dijalankan, dan bila berhasil \kode{kumpulkan\_hasil()} membaca tabel \kode{net.res\_*} menjadi \textit{dict} hasil (termasuk $V$ minimum/maksimum, pembebanan, dan rugi). Kegagalan konvergensi dikembalikan sebagai pesan ``tidak konvergen'' beserta penyebabnya.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fc2.png}
+    \caption{Diagram alir isi \kode{engine.jalankan()}}
+    \label{fig:fc2}
+\end{figure}
+
+\textbf{Penyambungan komponen} (Gambar \ref{fig:fc3}). Pada mode \textit{Line}, pengguna mengklik komponen asal lalu komponen tujuan. \kode{proyek.tambah\_link()} memeriksa lima aturan: kedua komponen ada, bukan komponen yang sama, salah satunya harus bus, kedua komponen belum terhubung, serta batas sambungan (\textit{grid}, beban, dan PV satu sambungan; trafo dua sambungan). Sambungan bus ke bus dibuat sebagai \textit{line} dengan parameter bawaan, sedangkan sambungan lainnya dibuat sebagai sambungan tanpa parameter. Pelanggaran aturan memunculkan \kode{ValueError} yang ditampilkan sebagai pesan, dan perubahan berhasil memicu \kode{\_model\_berubah()} yang menghapus hasil lama, menandai proyek belum disimpan, dan menjadwalkan pencatatan riwayat.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fc3.png}
+    \caption{Diagram alir penyambungan komponen}
+    \label{fig:fc3}
+\end{figure}
+
+\textbf{Analisis hasil menjadi temuan} (Gambar \ref{fig:fc4}). Fungsi \kode{analisis.analisis()} mengambil ringkasan hasil lalu memeriksa berurutan: tegangan di luar 0,95--1,05~pu, pembebanan di atas 80\%, rugi daya di atas 5\% daya dibangkitkan, dan aliran daya balik ke \textit{grid}. Setiap kondisi menghasilkan temuan berlevel bahaya, peringatan, atau info; bila tidak ada temuan, dihasilkan temuan ``Semua dalam batas aman''. Temuan diurutkan dari bahaya ke ok, dan level terparah menentukan status keseluruhan (Aman, Perlu perhatian, atau Bermasalah).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fc4.png}
+    \caption{Diagram alir analisis hasil menjadi temuan}
+    \label{fig:fc4}
+\end{figure}
+
+\textbf{Ekspor laporan} (Gambar \ref{fig:fc5}). Ekspor (Ctrl+E) hanya dapat dilakukan bila laporan tersedia. Pengguna memilih lokasi dan format pada \kode{QFileDialog}. Untuk format \texttt{.txt}, \kode{analisis.ke\_teks()} dipanggil; untuk format HTML, diagram digambar ulang dengan tema terang oleh \kode{canvas.gambar\_diagram(True)}, diubah menjadi gambar PNG berkode \textit{base64} (lebar maksimum 1800 px), lalu disusun oleh \kode{analisis.ke\_html()}. Isi ditulis dengan \textit{encoding} UTF-8, dan bila terjadi galat ditampilkan dialog kegagalan.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{fc5.png}
+    \caption{Diagram alir ekspor laporan}
+    \label{fig:fc5}
+\end{figure}
+
+\subsection{Penjelasan Program}
+Struktur program terdiri atas sembilan kelompok berkas yang fungsinya dirangkum pada Tabel \ref{tab:struktur}.
+
+\begin{table}[H]
+    \centering
+    \caption{Struktur Program SIPANDA}
+    \label{tab:struktur}
+    \begin{tabularx}{\linewidth}{l l >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Berkas} & \textbf{Peran} & \textbf{Fungsi Utama} \\
+        \midrule
+        \kode{model.py} & Data jaringan & \kode{class Proyek}: \kode{tambah_node()}, \kode{tambah_link()}, \kode{simpan()}, \kode{buka()}; validasi sambungan, penomoran, salin parameter \\
+        \kode{engine.py} & Jembatan ke Pandapower & \kode{validasi()}, \kode{bangun_net()}, \kode{kumpulkan_hasil()}, \kode{jalankan()}; hasil berupa \textit{dict} sederhana \\
+        \kode{analisis.py} & Angka menjadi penjelasan & \kode{analisis()}, \kode{ke_html()}, \kode{ke_teks()}: temuan tegangan, pembebanan, rugi daya, dan saran \\
+        \kode{riwayat.py} & \textit{Undo/Redo} & \kode{class Riwayat}: \kode{catat()}, \kode{undo()}, \kode{redo()} dengan batas 100 langkah \\
+        \kode{tataletak.py} & Penataan label & \kode{tata_diagram()}: label diposisikan agar tidak saling menimpa dan tidak menabrak saluran \\
+        \kode{contoh.py} & Jaringan contoh & \kode{isi_3bus()}, \kode{isi_radial()}, \kode{isi_ring()} \\
+        \kode{window.py} & Orkestrator & \kode{class JendelaUtama}: \kode{_run()} memicu \textit{engine} dan analisis, \kode{_ekspor()} menulis laporan \\
+        \kode{canvas.py} + \kode{panels.py} & Tampilan & kanvas diagram satu garis (\textit{zoom}, \textit{pan}, seret), panel properti dan panel analisis \\
+        \kode{tema.py} & Konfigurasi bersama & palet malam/terang, format angka Indonesia, ambang $V$ 0,95--1,05~pu, pembebanan 80\%/100\% \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Tiga potongan kode berikut menunjukkan inti dari alur program. Fungsi \kode{tambah_link()} pada Kode \ref{kode:link} menerapkan aturan penyambungan komponen pada model data.
+
+\lstinputlisting[language=Python,caption={Fungsi \texttt{tambah\_link()} pada \texttt{model.py}},label=kode:link]{assets/code/cuplikan/tambah_link.py}
+
+Fungsi \kode{bangun_net()} pada Kode \ref{kode:net} mengubah data proyek menjadi jaringan Pandapower: bus dibuat lebih dahulu, kemudian \textit{line}, serta \textit{grid} (\kode{create_ext_grid}), beban (\kode{create_load}), PV (\kode{create_sgen}), dan trafo. Sisi tegangan tinggi trafo ditentukan dengan mengurutkan dua bus yang terhubung berdasarkan tegangan nominalnya.
+
+\lstinputlisting[language=Python,caption={Fungsi \texttt{bangun\_net()} pada \texttt{engine.py}},label=kode:net]{assets/code/cuplikan/bangun_net.py}
+
+Fungsi \kode{jalankan()} pada Kode \ref{kode:jalankan} menggabungkan validasi, pembentukan jaringan, dan pemanggilan \kode{pp.runpp(net)}. Hasilnya berupa tupel \kode{(ok, pesan, hasil)}.
+
+\lstinputlisting[language=Python,caption={Fungsi \texttt{jalankan()} pada \texttt{engine.py}},label=kode:jalankan]{assets/code/cuplikan/jalankan.py}
+
+Kode program inti selengkapnya (\kode{engine.py}, \kode{model.py}, \kode{riwayat.py}, dan \kode{contoh.py}, tanpa komentar) dilampirkan pada Lampiran A, sedangkan seluruh kode tersedia pada repositori (Lampiran B).
+
+\subsection{Skenario Pengujian}
+Pengujian dilakukan melalui tiga skenario berikut.
+\begin{enumerate}
+    \item \textbf{Jaringan A (3 bus).} Jaringan dengan dua beban dan satu PV dijalankan untuk mengamati kondisi tegangan rendah dan pembebanan saluran yang tinggi.
+    \item \textbf{Jaringan B (radial dengan trafo).} Jaringan 110/20~kV dengan dua penyulang dijalankan untuk mengamati kondisi operasi yang seluruhnya berada dalam batas aman.
+    \item \textbf{Pengujian otomatis.} Logika inti diuji tanpa GUI melalui perintah \kode{python -m tests}. Hasilnya 58 uji lulus, 0 gagal, dan 3 dilewati. Tiga uji yang dilewati adalah uji konvergensi \textit{power flow} pada jaringan contoh yang memerlukan Pandapower terpasang. Rincian uji per berkas ditunjukkan pada Tabel \ref{tab:uji}.
+\end{enumerate}
+% TODO: jalankan ulang python -m tests pada komputer yang sudah terpasang pandapower, lalu perbarui angka (3 uji konvergensi seharusnya ikut dijalankan).
+
+\begin{table}[H]
+    \centering
+    \caption{Rincian Pengujian Otomatis}
+    \label{tab:uji}
+    \begin{tabularx}{\linewidth}{l c >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Berkas Uji} & \textbf{Jumlah Uji} & \textbf{Yang Diuji} \\
+        \midrule
+        \kode{test_model.py} & 12 & aturan sambungan, batas koneksi, penomoran komponen, integritas data simpan/buka \\
+        \kode{test_engine.py} & 6 (+3 dilewati) & validasi aturan sistem daya (tanpa \textit{grid}, bus terisolasi, beda tegangan \textit{line}, $v_k > v_{kr}$) dan konvergensi \textit{power flow} \\
+        \kode{test_analisis.py} & 14 & klasifikasi status tegangan, pembebanan saluran, dan ekspor laporan \\
+        \kode{test_tataletak.py} & 8 & penempatan label bebas tabrakan \\
+        \kode{test_tema.py} & 9 & konsistensi palet warna dan format angka desimal \\
+        \kode{test_riwayat.py} & 4 & mekanisme \textit{undo/redo} \\
+        \kode{test_urutan.py} & 5 & penelusuran topologi dari \textit{grid} ke bus terjauh \\
+        \midrule
+        \textbf{Jumlah} & \textbf{58} & \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

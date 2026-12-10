@@ -1,0 +1,110 @@
+% ==============================================================================
+% PREAMBLES & KONFIGURASI PAKET LATEX
+% ==============================================================================
+
+% --- Paket Dasar & Tata Letak Halaman ---
+\usepackage[a4paper, total={6.2in, 9in}]{geometry}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{tocloft}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+
+% Path direktori gambar
+\graphicspath{{assets/image/}}
+
+% --- Paket Matematika & Teknik Elektro ---
+\usepackage{mathtools}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+
+% Paket khusus skematik rangkaian listrik & elektronika (Sangat penting untuk TRE)
+\usepackage[american, straightvoltages]{circuitikz}
+
+% Paket standar penulisan satuan teknik (V, A, Hz, Ohm, W, F, dsb.)
+\usepackage{siunitx}
+\sisetup{locale = DE, per-mode = symbol} % Menggunakan koma sebagai pemisah desimal
+
+% --- Paket Sintaks Kode (Code Listing) ---
+\usepackage{listings}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+% --- Paket penomoran ---
+\usepackage{enumitem}
+
+% --- Penyesuaian Bahasa Indonesia & Penomoran ---
+\renewcommand\thesection{\Roman{section}}
+\renewcommand\thesubsection{\arabic{section}.\arabic{subsection}}
+\renewcommand\thesubsubsection{\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+\renewcommand\figurename{Gambar}
+\renewcommand\thefigure{\arabic{section}.\arabic{figure}}
+
+\renewcommand\tablename{Tabel}
+\renewcommand\thetable{\arabic{section}.\arabic{table}}
+
+\renewcommand\theequation{\arabic{section}.\arabic{equation}}
+
+\setlength{\tabcolsep}{6pt} % Spacing kolom tabel standar (mencegah overfull hbox)
+\renewcommand{\arraystretch}{1.3} % Spacing baris tabel
+
+\renewcommand\contentsname{Daftar Isi}
+\renewcommand\listfigurename{Daftar Gambar}
+\renewcommand\listtablename{Daftar Tabel}
+\renewcommand\refname{Daftar Pustaka}
+
+% Format Judul Daftar Isi, Gambar, dan Tabel (Tengah)
+\renewcommand{\cfttoctitlefont}{\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hspace*{\fill}}
+\renewcommand{\cftlottitlefont}{\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftafterlottitle}{\hspace*{\fill}}
+\renewcommand{\cftloftitlefont}{\hspace*{\fill}\Large\bfseries}
+\renewcommand{\cftafterloftitle}{\hspace*{\fill}}
+
+% Macro khusus untuk pecahan matematika
+\newcommand{\ffrac}[2]{\ensuremath{\frac{\displaystyle #1}{\displaystyle #2}}}
+
+% --- Konfigurasi Warna & Style untuk Listing Kode ---
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+
+\lstdefinestyle{custom}{
+    frame = single,
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen}\itshape,
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=6pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    xleftmargin=2pt,
+    xrightmargin=2pt
+}
+
+\lstset{style=custom}
+
+% Makro untuk penulisan nama fungsi/variabel kode di dalam teks
+\newcommand{\kode}[1]{\texttt{\detokenize{#1}}}
+\renewcommand\lstlistingname{Kode}
+\renewcommand\lstlistlistingname{Daftar Kode}

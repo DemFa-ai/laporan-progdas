@@ -1,0 +1,62 @@
+% ==============================================================================
+% BAB II: DASAR TEORI
+% ==============================================================================
+\section{Dasar Teori}
+
+\subsection{Sistem Tenaga Listrik}
+% TODO: diagram satu garis dan sistem per unit (pu), disertai sitasi.
+
+\subsection{Pandapower sebagai Perangkat Analisis Sistem Tenaga Listrik}
+Pandapower merupakan \textit{library} Python yang digunakan untuk simulasi sistem tenaga listrik \cite{thurner2018pandapower}. Model jaringan disimpan dalam objek \kode{net} yang berisi tabel \textit{pandas} untuk setiap jenis komponen, sedangkan hasil perhitungan disimpan pada tabel berawalan \kode{res_}, yaitu \kode{net.res_bus}, \kode{net.res_line}, dan \kode{net.res_trafo}. Pada SIPANDA, Pandapower berperan sebagai mesin hitung aliran daya, sedangkan tabel hasilnya dibaca dan diringkas oleh modul analisis.
+
+\subsection{Pemodelan Komponen Sistem Tenaga Listrik}
+Komponen yang tersedia pada SIPANDA dipetakan ke fungsi pembentuk komponen Pandapower seperti ditunjukkan pada Tabel \ref{tab:pemetaan}.
+
+\begin{table}[H]
+    \centering
+    \caption{Pemetaan Komponen SIPANDA ke Fungsi Pandapower}
+    \label{tab:pemetaan}
+    \begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Komponen SIPANDA} & \textbf{Fungsi Pandapower} \\
+        \midrule
+        Bus & \kode{create_bus} \\
+        \textit{Grid} & \kode{create_ext_grid} \\
+        \textit{Line} & \kode{create_line_from_parameters} \\
+        Beban & \kode{create_load} \\
+        PV & \kode{create_sgen} \\
+        Trafo & \kode{create_transformer_from_parameters} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Analisis Aliran Daya (\textit{Power Flow Analysis})}
+Perhitungan aliran daya pada SIPANDA dilakukan dengan memanggil fungsi \kode{pp.runpp(net)}, yaitu penyelesai aliran daya berbasis metode Newton-Raphson. Apabila perhitungan tidak konvergen, Pandapower menghasilkan galat \kode{LoadflowNotConverged} yang kemudian diteruskan aplikasi kepada pengguna sebagai pesan ``tidak konvergen'' beserta kemungkinan penyebabnya.
+% TODO: uraian matematis metode Newton-Raphson, disertai sitasi buku/jurnal.
+
+\subsection{Interpretasi Hasil Analisis Jaringan}
+Hasil aliran daya dinilai berdasarkan ambang teknis yang ditetapkan pada aplikasi, sebagaimana tercantum pada Tabel \ref{tab:ambang}. Pada antarmuka, batas tegangan ditampilkan sebagai batas SPLN.
+
+\begin{table}[H]
+    \centering
+    \caption{Ambang Penilaian Hasil pada SIPANDA}
+    \label{tab:ambang}
+    \begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Besaran} & \textbf{Peringatan} & \textbf{Bahaya} \\
+        \midrule
+        Tegangan bus & di luar 0,95--1,05~pu & di bawah 0,90~pu atau di atas 1,10~pu \\
+        Pembebanan saluran/trafo & di atas 80\% & di atas 100\% \\
+        Rugi daya & di atas 5\% daya dibangkitkan & di atas 10\% daya dibangkitkan \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Visualisasi Hasil Analisis}
+Antarmuka grafis dibangun dengan PySide6 (Qt) yang menyediakan kelas \kode{QApplication}, \kode{QMainWindow}, kanvas \kode{QGraphicsView}, \kode{QFileDialog}, \kode{QMessageBox}, dan \kode{QSettings}. Tabel hasil Pandapower dibaca menggunakan \textit{pandas} kemudian diringkas menjadi tampilan visual pada kanvas dan panel analisis.
+
+\subsection{Evaluasi Kondisi Operasi Sistem Tenaga Listrik}
+% TODO: dasar teori evaluasi tegangan, pembebanan, dan rugi daya.
+
+\subsection{Penelitian atau Aplikasi Sejenis}
+% TODO (opsional): aplikasi/penelitian sejenis, misalnya pandapower-viz yang menjadi dasar pengembangan.
